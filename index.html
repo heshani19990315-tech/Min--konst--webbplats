@@ -11,10 +11,8 @@
 <body>
 
     <header class="hero">
-        <div class="overlay">
-            <h1>Min Konst</h1>
-            <p>Sketching & Painting</p>
-        </div>
+        <h1>Min Konst</h1>
+        <p>Sketching & Painting</p>
     </header>
 
     <section id="gallery">
@@ -23,48 +21,83 @@
         <div class="gallery">
 
             <div class="card">
-                <img src="images/bild1.jpeg" alt="">
-                <p>Mask Art</p>
+                <img src="images/bild1.jpeg" alt="Konst 1">
+                <div class="info">
+                    <h3>Sketch I – Contrast Study</h3>
+                    <p>490 kr</p>
+                    <p class="desc">Hand-drawn pencil sketch focused on deep contrast and precise shading.</p>
+                </div>
             </div>
 
             <div class="card">
-                <img src="images/bild2.jpeg" alt="">
-                <p>Sea Turtle</p>
+                <img src="images/bild2.jpeg" alt="Konst 2">
+                <div class="info">
+                    <h3>Abstract Flow II</h3>
+                    <p>690 kr</p>
+                    <p class="desc">Experimental painting with movement and color.</p>
+                </div>
             </div>
 
             <div class="card">
-                <img src="images/bild3.jpeg" alt="">
-                <p>Bird</p>
+                <img src="images/bild3.jpeg" alt="Konst 3">
+                <div class="info">
+                    <h3>Noir Emotion III</h3>
+                    <p>850 kr</p>
+                    <p class="desc">Dark tones to express emotion.</p>
+                </div>
             </div>
 
             <div class="card">
-                <img src="images/bild4.jpeg" alt="">
-                <p>Winter Birds</p>
+                <img src="images/bild4.jpeg" alt="Konst 4">
+                <div class="info">
+                    <h3>Minimal Lines IV</h3>
+                    <p>520 kr</p>
+                    <p class="desc">Minimalistic and clean design.</p>
+                </div>
             </div>
 
             <div class="card">
-                <img src="images/bild5.jpeg" alt="">
-                <p>Ocean</p>
+                <img src="images/bild5.jpeg" alt="Konst 5">
+                <div class="info">
+                    <h3>Layered Texture V</h3>
+                    <p>950 kr</p>
+                    <p class="desc">Detailed layered artwork.</p>
+                </div>
             </div>
 
             <div class="card">
-                <img src="images/bild6.jpeg" alt="">
-                <p>Nature</p>
+                <img src="images/bild6.jpeg" alt="Konst 6">
+                <div class="info">
+                    <h3>Bold Composition VI</h3>
+                    <p>1200 kr</p>
+                    <p class="desc">Strong and bold composition.</p>
+                </div>
             </div>
 
         </div>
     </section>
 
     <section class="contact">
-        <h2>Kontakta mig</h2>
+        <h2>Kontakta oss</h2>
 
-        <form>
-            <input type="text" placeholder="Namn">
-            <input type="email" placeholder="Email">
-            <textarea placeholder="Meddelande"></textarea>
-            <button>Skicka</button>
+        <!-- FIXAD FORM -->
+        <form id="formulär">
+            <input type="text" id="namn" placeholder="Namn" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <textarea id="meddelandeInput" placeholder="Meddelande" required></textarea>
+            <button type="submit">Skicka</button>
         </form>
+
+        <!-- RESULTAT TEXT -->
+        <p id="meddelande"></p>
     </section>
+
+    <!-- LIGHTBOX (saknades innan) -->
+    <div id="ljuslåda" class="dold">
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script src="script.js"></script>
 
 </body>
 

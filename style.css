@@ -1,91 +1,141 @@
+:root {
+    --bg: #0f172a;
+    --panel: #020617;
+    --text: #f1f5f9;
+    --accent: #38bdf8;
+}
+
 body {
     margin: 0;
-    font-family: Arial;
-    background: #111;
-    color: white;
+    font-family: sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
 }
 
+/* HERO */
 .hero {
-    height: 80vh;
-    /* mindre än full screen */
-    background: url('images/IMG_5126.PNG') center no-repeat;
-    background-size: contain;
-    background-color: black;
-    position: relative;
-}
-
-.overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
-
-.overlay h1 {
-    color: white;
-    font-size: 50px;
+    background: var(--panel);
+    padding: 40px 20px;
 }
 
 /* GALLERY */
-#gallery {
-    padding: 30px;
-    text-align: center;
-}
-
-/* GRID */
 .gallery {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    padding: 20px;
 }
 
+/* CARD */
 .card {
-    border-radius: 12px;
-    background: #000;
-    /* bakgrund så det ser snyggt ut */
-    padding: 10px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
 }
 
+/* IMAGE */
 .card img {
     width: 100%;
-    height: 250px;
-    object-fit: contain;
-    /* 🔥 visar hela bilden */
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
 }
 
-.card img:hover {
-    transform: scale(1.05);
+/* OVERLAY */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: 0.4s ease;
 }
 
-
-/* TEXT */
-.card p {
-    margin-top: 8px;
+/* INFO */
+.info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 12px;
+    color: white;
+    transform: translateY(100%);
+    transition: 0.4s ease;
 }
 
-/* CONTACT */
-.contact {
-    padding: 30px;
-    text-align: center;
+.desc {
+    font-size: 0.8rem;
+    opacity: 0.8;
 }
 
-.contact input,
-.contact textarea {
-    width: 80%;
-    margin: 10px auto;
+/* HOVER */
+.card:hover img {
+    transform: scale(1.15);
+    filter: brightness(0.7);
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+.card:hover .info {
+    transform: translateY(0);
+}
+
+/* FORM */
+form {
+    max-width: 400px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input,
+textarea {
     padding: 10px;
-    display: block;
+    border-radius: 8px;
+    border: none;
 }
 
-/* RESPONSIVE */
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    cursor: pointer;
+}
+
+/* LIGHTBOX (RÄTT NAMN) */
+#ljuslåda {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#ljuslåda {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#ljuslåda.dold {
+    display: none;
+}
+
 @media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
     .gallery {
         grid-template-columns: 1fr;
     }
